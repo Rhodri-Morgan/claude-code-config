@@ -92,6 +92,13 @@ allows paths in the working tree and ordinary paths, asks about the tree root
 and `.git`, and denies whole-machine and home-level paths. The verdict table and
 the reasoning are in [docs/destructive-commands.md](docs/destructive-commands.md).
 
+### Herdr worktree tracking
+
+A `PostToolUse` hook, `.claude/scripts/record-worktree.py`, records which
+worktree each Herdr pane last worked in. The `herdr-worktrees` plugin in
+[herdr-config](https://github.com/rhodri-morgan/herdr-config) reads it to clean
+up finished worktrees. Outside Herdr the hook does nothing.
+
 ## Audits
 
 Two audits run from `/push` before it commits: `audit-comments-gate.py` and
